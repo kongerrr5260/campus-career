@@ -50,7 +50,7 @@ class MCP:
 agent=MCP(["--input-type=module","-e","import {runMcpServer} from './job-application-agent/installer/src/mcp-server.mjs';await runMcpServer()"])
 schema=next(t['inputSchema'] for t in agent.call('tools/list')['tools'] if t['name']=='apply_review_prompt')
 
-from build import build
+from build import build,document
 data=json.loads(Path('jobs.json').read_text(encoding='utf8'))
 if check:
  data=dict(title='Test',jobs=[dict(company='Example',role='Intern '+str(i),url='https://example.org/jobs/'+str(i),rank=i,seen='',deadline='',fit='Test',info='',reason='Test',draft='Sample',tasks=['Review']) for i in range(2)])
@@ -69,7 +69,7 @@ for i,j in enumerate(data['jobs']):
   reviews[i]['cv']=json.loads(sp.check_output(['node','--input-type=module','-e',"""import {recommendCvReuse as check} from './career-ops/jd-similarity.mjs';console.log(JSON.stringify(check(...JSON.parse(process.argv[1]))))""",json.dumps([x['role']+' '+x['reason'] for x in (j,data['jobs'][i-1])])]))
 (out/'reviews.json').write_text(json.dumps(reviews,indent=2))
 fragment=build(data)
-html='<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Campus Club</title>'+fragment
+html=document(data)
 (out/'Board.html').write_text(html,encoding='utf8')
 if check:
  import http.server,threading
@@ -82,7 +82,7 @@ if check:
  try:
   view=browser.tool('browser_navigate',url='http://127.0.0.1:'+str(server.server_port))
   
-  assert 'Campus Club' in view
+  assert 'Campus Career' in view
   result=browser.tool('browser_evaluate',function="""()=>{document.querySelector('#ccPick').click();document.querySelector('article button').click();document.querySelector('input').click();return [document.querySelectorAll('article').length,document.querySelector('#ccCount').textContent,document.querySelector('article button').textContent]}""")
   assert 'Starred' in result and '1 /' in result
  finally:browser.close();server.shutdown()

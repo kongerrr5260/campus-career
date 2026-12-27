@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <a href="https://kongerrr5260.github.io/campus-career/"><img src="docs/images/shortlist.png" width="780" alt="Avery’s internship board with two ranked roles, pay, deadlines, fit notes and a progress bar showing two of six steps complete"></a>
+  <a href="https://kongerrr5260.github.io/campus-career/"><img src="docs/images/shortlist.png" width="780" alt="Avery’s internship board with a multicolor glass deck, pay, deadlines and progress across six sample roles"></a>
 </p>
 <p align="center"><sub>Explore six fictional internships in your browser. No account or installation required. Use Reset demo to start over.</sub></p>
 
@@ -83,3 +83,7 @@ The [setup script](scripts/setup.py) fetches pinned revisions from four upstream
 Each upstream project has its own terms. [Read the skill instructions](SKILL.md) · [View the integration code](scripts/sync.py)
 
 </details>
+
+### Updating an existing board
+
+Ask Codex to update this skill from GitHub and rerun the sync command against your existing private workspace. Keep the same board title, file location and browser to retain locally saved selections. The demo and personal board share one layout. Only the demo includes sample data and the install prompt.
