@@ -1,0 +1,69 @@
+<div id="campus">
+<style>
+#campus{--ink:light-dark(#152e31,#ecf6f2);--paper:light-dark(#eff4f0,#112524);--tile:light-dark(white,#193331);--lime:light-dark(#dcff79,#caf879);--line:light-dark(#d4dfd7,#37534e);font:15px/1.5 system-ui;color:var(--ink);background:var(--paper);border-radius:22px;padding:clamp(12px,3vw,26px);overflow-wrap:anywhere}
+#campus *{box-sizing:border-box}
+#campus header{background:radial-gradient(ellipse at 110% 130%,#296557,transparent 58%),#092c2c;color:#f4fff8;padding:22px;border-radius:16px}
+#campus h2{font:bold clamp(25px,4vw,36px)/1.1 system-ui;letter-spacing:-1px;margin:12px 0}
+#campus small{font:bold 11px/1.5 system-ui;letter-spacing:1.5px;text-transform:uppercase}
+#campus .row{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:14px 0}
+#campus button,#campus select,#campus a{display:inline-flex;align-items:center;min-height:44px;background:var(--tile);color:inherit;border-radius:12px;border:1px solid var(--line);padding:8px 12px;font:500 14px system-ui;cursor:pointer;max-width:100%}
+#campus button:hover,#campus .hot{background:var(--lime);color:#112927}
+#campus article{padding:18px;background:var(--tile);border-radius:16px;margin-top:10px}
+#campus h3{font:650 21px/1.2 system-ui;letter-spacing:-.5px;margin:8px 0}
+#campus summary{cursor:pointer;padding:12px 0;font-weight:600}
+#campus label{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
+#campus input{width:19px;height:19px;accent-color:#377966}
+#campus pre{white-space:pre-wrap;font:inherit;overflow-wrap:anywhere}
+#campus .rail{height:7px;border-radius:8px;background:#38605a;margin:10px 0}
+#campus .rail div{height:100%;background:var(--lime);border-radius:8px;transition:width .25s}
+</style>
+<header><small style="color:var(--lime)">Campus club &nbsp; / &nbsp; Career board</small><h2 id="ccTitle"></h2><div id="ccCount" aria-live="polite"></div><div class="rail"><div id="ccBar"></div></div></header>
+<div class="row"><select id="ccFilter" aria-label="Show"><option>All opportunities</option><option>Starred</option><option>In progress</option><option>Applied</option></select><select id="ccSort" aria-label="Sort"><option>Best fit</option><option>Deadline</option><option>Company A–Z</option><option>Newest</option></select><button id="ccPick">⤨ Pick one</button></div>
+<section id="ccList" aria-live="polite"></section>
+<script type="application/json" id="ccData">DATA_HERE</script>
+<script>
+(()=>{
+const root=document.getElementById('campus'),get=id=>root.querySelector('#cc'+id),data=JSON.parse(get('Data').textContent),list=get('List'),filter=get('Filter'),sort=get('Sort')
+get('Title').textContent=data.title
+let state=window.openai?.widgetState?.privateContent||{}
+try{if(!window.openai)state=JSON.parse(localStorage.getItem('campus'+data.title)||'{}')}catch{}
+function save(){
+try{if(window.openai?.setWidgetState)window.openai.setWidgetState({modelContent:{starred:data.jobs.filter(j=>state[j.url]?.star).map(j=>j.role)},privateContent:state}).catch(()=>{})
+else localStorage.setItem('campus'+data.title,JSON.stringify(state))}catch{}
+progress()
+}
+function progress(){
+let n=0,total=0
+for(let j of data.jobs)j.tasks.forEach((t,i)=>{total++;if(state[j.url]?.[i])n++})
+get('Count').textContent=n+' / '+total+' steps complete'+(n===total&&n?'  ·  All clear ✦':'')
+get('Bar').style.width=(total?100*n/total:0)+'%'
+}
+function draw(pick=false){
+list.replaceChildren()
+let rows=data.jobs.filter(j=>{let s=state[j.url]??={};return [true,s.star,!s.applied&&j.tasks.some((_,i)=>s[i]),s.applied][filter.selectedIndex]})
+rows.sort((a,b)=>[a.rank-b.rank,(a.deadline||'z').localeCompare(b.deadline||'z'),a.company.localeCompare(b.company),b.seen.localeCompare(a.seen)][sort.selectedIndex])
+if(pick&&rows.length)rows=[rows[Math.floor(Math.random()*rows.length)]]
+if(!rows.length)list.textContent='No matches here yet. Try another filter or ask for a new search.'
+for(let j of rows){
+let s=state[j.url],add=(parent,tag,value='')=>{let x=document.createElement(tag);x.textContent=value;parent.append(x);return x},box=add(list,'article'),row=add(box,'div')
+row.className='row'
+add(row,'small',j.company+'  /  '+j.fit)
+let star=add(row,'button')
+function paint(){star.textContent=s.star?'★ Starred':'☆ Save';star.className=s.star?'hot':''}
+paint();star.onclick=()=>{s.star=!s.star;paint();save();if(filter.selectedIndex===1)draw()}
+add(box,'h3',j.role);add(box,'div',j.info);add(box,'p',j.reason)
+let d=add(box,'details');add(d,'summary','Next steps  ·  '+j.tasks.length);d.open=pick||!!s.open;d.ontoggle=()=>{if(!pick&&!!s.open!==d.open){s.open=d.open;save()}}
+function check(k,t){let l=add(d,'label'),c=add(l,'input');c.type='checkbox';c.checked=!!s[k];add(l,'span',t);c.onchange=()=>{s[k]=c.checked;save();if(filter.selectedIndex>1)draw()}}
+j.tasks.forEach((t,i)=>check(i,t));check('applied','I submitted this application')
+let letter=add(box,'details');add(letter,'summary','Read draft');add(letter,'pre',j.draft)
+let link=add(box,'a','View listing ↗');link.href=j.url;link.target='_blank';link.rel='noopener noreferrer'
+}
+if(pick){let back=document.createElement('button');back.textContent='Show all matches';back.onclick=()=>draw();list.append(back)}
+progress()
+}
+filter.onchange=sort.onchange=()=>draw();get('Pick').onclick=()=>draw(true)
+window.addEventListener('openai:set_globals',e=>{let x=e.detail?.globals?.widgetState?.privateContent;if(x&&JSON.stringify(x)!==JSON.stringify(state)){state=x;draw()}})
+draw()
+})()
+</script>
+</div>

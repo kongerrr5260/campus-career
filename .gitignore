@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.DS_Store
+.env*
+*.sqlite3
+*.json
+Board.html
+.venv/
+node_modules/
+!scripts/board.html

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Campus Career"
+  short_description: "Set up a personal college and internship assistant"
+  default_prompt: "Use $campus-career to install my career tools, walk me through my profile and alert choices, and build my first internship board."
