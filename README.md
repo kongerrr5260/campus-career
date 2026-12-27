@@ -4,15 +4,16 @@
 <p align="center">A Codex skill for students who want a personal shortlist, a plan for each application and a first draft to edit.</p>
 
 <p align="center">
+  <a href="https://kongerrr5260.github.io/campus-career/"><strong>Try the live demo ↗</strong></a> &nbsp; · &nbsp;
   <a href="#install-with-codex"><strong>Install with Codex</strong></a> &nbsp; · &nbsp;
   <a href="#inside-an-application">See an application</a> &nbsp; · &nbsp;
   <a href="#alerts-and-privacy">Alerts and privacy</a>
 </p>
 
 <p align="center">
-  <img src="docs/images/shortlist.png" width="780" alt="Avery’s internship board with two ranked roles, pay, deadlines, fit notes and a progress bar showing two of six steps complete">
+  <a href="https://kongerrr5260.github.io/campus-career/"><img src="docs/images/shortlist.png" width="780" alt="Avery’s internship board with two ranked roles, pay, deadlines, fit notes and a progress bar showing two of six steps complete"></a>
 </p>
-<p align="center"><sub>Actual dashboard screenshots with a fictional student, employers and listings.</sub></p>
+<p align="center"><sub>Explore six fictional internships in your browser. No account or installation required. Use Reset demo to start over.</sub></p>
 
 ## Inside an application
 
