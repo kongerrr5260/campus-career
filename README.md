@@ -1,33 +1,84 @@
-# Campus Career
+<h1 align="center">Campus Career</h1>
 
-A Codex skill for finding internships, planning college milestones and drafting applications. Get an interactive shortlist with filters, saved roles and a checklist for each application.
+<p align="center"><strong>Find internships that fit your experience and see what to do next.</strong></p>
+<p align="center">A Codex skill for students who want a personal shortlist, a plan for each application and a first draft to edit.</p>
+
+<p align="center">
+  <a href="#install-with-codex"><strong>Install with Codex</strong></a> &nbsp; · &nbsp;
+  <a href="#inside-an-application">See an application</a> &nbsp; · &nbsp;
+  <a href="#alerts-and-privacy">Alerts and privacy</a>
+</p>
+
+<p align="center">
+  <img src="docs/images/shortlist.png" width="780" alt="Avery’s internship board with two ranked roles, pay, deadlines, fit notes and a progress bar showing two of six steps complete">
+</p>
+<p align="center"><sub>Actual dashboard screenshots with a fictional student, employers and listings.</sub></p>
+
+## Inside an application
+
+Avery helped organize a campus 5K. For a brand partnerships internship, Campus Career suggests leading with the pitch that secured a sponsor. The checklist and letter use that same example.
+
+<table>
+  <tr>
+    <th width="50%">Track the next steps</th>
+    <th width="50%">Review the first draft</th>
+  </tr>
+  <tr>
+    <td valign="top"><img src="docs/images/checklist.png" width="100%" alt="Mobile checklist with a sponsorship pitch and event recap checked off, and cover letter review still open"></td>
+    <td valign="top"><img src="docs/images/draft.png" width="100%" alt="Mobile cover letter draft explaining how Avery arranged a running shoe trial at race packet pickup"></td>
+  </tr>
+</table>
+
+Sort by deadline, fit, company or when the listing was first seen. Star a role to come back to it, or use **Pick one** to focus on a single application. You review the materials and submit the application yourself.
 
 ## Install with Codex
 
-Open **Codex desktop** in a new private project. Paste this prompt.
+Open a new private project in **Codex desktop**. Copy this prompt into the chat.
 
-> Install the Campus Career skill from https://github.com/kongerrr5260/campus-career using the SKILL.md at the repository root. Install it for my account, then run its setup in a new private workspace outside the repository. Verify all four integrations, guide me through my profile and optional notifications, and build my first internship board. Ask before sending any test messages or enabling schedules. Leave all applications for my review.
+```text
+Install Campus Career from https://github.com/kongerrr5260/campus-career
+using SKILL.md at the repository root. Run setup in a new private workspace,
+verify all four integrations and guide me through my profile and alert choices.
+Build my first internship board. Ask before sending tests or enabling any
+schedule. Leave all applications for my review.
+```
 
-If Codex needs a restart to discover the skill, reopen the project and say **Use $campus-career to finish setup**.
+**Requirements** · Git, Python 3.9+, Node.js with npm (24 LTS recommended) and internet access. Setup downloads dependencies and can install Python 3.11 and Chromium. Tested on macOS. Other platforms are unverified.
 
-## What to expect
+If Codex needs a restart, reopen the project and say **Use $campus-career to finish setup**.
 
-1. Codex checks Git, Python 3.9+, Node.js (24 LTS recommended) and npm. Allow network access and local installation when prompted. Setup can provision Python 3.11 and Chromium if needed.
-2. Tell Codex your school, intended path, availability and target employers. Share a résumé if you want. Skip any question.
-3. Pick board-only mode or choose supported alerts. Gmail requires your own connected account. iMessage requires a signed-in Mac and Messages permissions. ChatGPT alerts require task support and app notifications. Local checks require an available computer.
-4. Review the first shortlist and drafts. Ask Codex to change your filters or pause alerts at any time.
+### Make it yours
 
-## What gets installed
+1. **Set your goals.** Share your program, graduation date, preferred locations and target roles. A résumé is optional.
+2. **Compare opportunities.** Codex checks employer and campus listings, flags access restrictions and explains where your experience fits.
+3. **Plan your week.** Ask for a schedule that balances applications with coursework, transfer deadlines and one portfolio project.
 
-The [installer](scripts/setup.py) fetches specific revisions of four projects from their original repositories, installs dependencies and checks the board in a local browser. Tested on macOS. Other platforms are unverified.
+## Alerts and privacy
 
-| Project | Use |
+Start with the board alone or opt into alerts for new matches and important changes.
+
+| Channel | What you need |
 | --- | --- |
-| [Internio](https://github.com/ibttf/internio) | Listing storage using a local SQLite adapter |
-| [Playwright MCP](https://github.com/microsoft/playwright-mcp) | Isolated browser check for the dashboard |
-| [Job Application Agent](https://github.com/vaibhavarora14/job-application-agent) | Read-only application review prompts |
-| [Career Ops](https://github.com/career-ops-hq/career-ops) | Comparison of role summaries for résumé tailoring |
+| ChatGPT | Scheduled tasks and app notifications enabled |
+| Gmail | Your own connected account and confirmed address |
+| iMessage | A signed-in Mac, a confirmed recipient and Messages automation permission |
 
-Codex searches for jobs and manages supported schedules. The installer alone does not start a background monitor. Each upstream project has its own terms.
+Local monitoring needs an available computer. Delivery timing depends on the schedule and provider. Installing the skill alone does not activate alerts. Ask Codex to **pause all Campus Career alerts** at any time.
 
-**Keep your workspace private.** Never commit your profile, contact details, drafts or generated board. Share this repository link instead. See [notification setup](notifications.md) for channel controls.
+Keep your profile, contact details, drafts and generated board in your private workspace. Share this repository link with friends. [Review notification setup](notifications.md)
+
+<details>
+<summary><strong>What the installer downloads</strong></summary>
+
+The [setup script](scripts/setup.py) fetches pinned revisions from four upstream projects. It runs a local browser check with sample data and keeps your personal workspace separate from the skill.
+
+| Project | How Campus Career uses it |
+| --- | --- |
+| [Internio](https://github.com/ibttf/internio) | Stores listings locally through a SQLite adapter |
+| [Playwright MCP](https://github.com/microsoft/playwright-mcp) | Checks dashboard controls in an isolated browser |
+| [Job Application Agent](https://github.com/vaibhavarora14/job-application-agent) | Generates application review prompts in read-only mode |
+| [Career Ops](https://github.com/career-ops-hq/career-ops) | Compares role summaries to guide résumé tailoring |
+
+Each upstream project has its own terms. [Read the skill instructions](SKILL.md) · [View the integration code](scripts/sync.py)
+
+</details>
