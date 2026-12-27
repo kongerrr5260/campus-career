@@ -1,0 +1,98 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Campus Career · Interactive demo</title><meta name="description" content="Explore a sample internship board, track next steps and read personalized application drafts before installing Campus Career."></head>
+<body><nav><strong>Campus Career</strong><a href="https://github.com/kongerrr5260/campus-career#install-with-codex">Install with Codex ↗</a></nav><main><div id="campus">
+<style>
+#campus{--ink:light-dark(#152e31,#ecf6f2);--paper:light-dark(#eff4f0,#112524);--tile:light-dark(white,#193331);--lime:light-dark(#dcff79,#caf879);--line:light-dark(#d4dfd7,#37534e);font:15px/1.5 system-ui;color:var(--ink);background:var(--paper);border-radius:22px;padding:clamp(12px,3vw,26px);overflow-wrap:anywhere}
+#campus *{box-sizing:border-box}
+#campus header{background:radial-gradient(ellipse at 110% 130%,#296557,transparent 58%),#092c2c;color:#f4fff8;padding:22px;border-radius:16px}
+#campus h2{font:bold clamp(25px,4vw,36px)/1.1 system-ui;letter-spacing:-1px;margin:12px 0}
+#campus small{font:bold 11px/1.5 system-ui;letter-spacing:1.5px;text-transform:uppercase}
+#campus .row{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:14px 0}
+#campus button,#campus select,#campus a{display:inline-flex;align-items:center;min-height:44px;background:var(--tile);color:inherit;border-radius:12px;border:1px solid var(--line);padding:8px 12px;font:500 14px system-ui;cursor:pointer;max-width:100%}
+#campus button:hover,#campus .hot{background:var(--lime);color:#112927}
+#campus article{padding:18px;background:var(--tile);border-radius:16px;margin-top:10px}
+#campus h3{font:650 21px/1.2 system-ui;letter-spacing:-.5px;margin:8px 0}
+#campus summary{cursor:pointer;padding:12px 0;font-weight:600}
+#campus label{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
+#campus input{width:19px;height:19px;accent-color:#377966}
+#campus pre{white-space:pre-wrap;font:inherit;overflow-wrap:anywhere}
+#campus .rail{height:7px;border-radius:8px;background:#38605a;margin:10px 0}
+#campus .rail div{height:100%;background:var(--lime);border-radius:8px;transition:width .25s}
+
+:root{color-scheme:light;background:#eff4f0;color:#152e31;font:15px system-ui}
+body{margin:auto;max-width:1120px;padding:0 12px 30px}
+nav,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:22px 2.4% 0}
+nav strong{font-size:20px;letter-spacing:-.8px}
+nav a,footer a{color:#143d36;font-weight:600}
+nav a{padding:12px 16px;background:#092c2c;color:#fff;text-decoration:none;border-radius:24px}
+#campus{padding:clamp(6px,2vw,26px)}
+#campus header{position:relative;overflow:hidden;padding:clamp(18px,4vw,38px)}
+#campus header:after{content:'';position:absolute;right:-45px;top:-165px;width:420px;height:420px;background:repeating-radial-gradient(circle,transparent 0 11px,#cfff8229 12px 13px);mask-image:linear-gradient(90deg,transparent,black);pointer-events:none}
+#campus .rail{position:relative;z-index:1}
+#campus header p{color:#d3e9de;margin:5px 0 24px;max-width:75%}
+#campus .row{margin:20px 0}
+#campus article .row{justify-content:space-between;margin:0 0 9px}
+#campus article{margin:0;padding:clamp(16px,2.4vw,26px)}
+#campus article p{margin:14px 0}
+#campus article h3+div{color:#41645b;font-size:14px}
+#campus details{border-top:1px solid #e1eae5}
+#campus summary{color:#215649}
+#campus pre{margin-top:0}
+#ccList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+#ccList.solo{grid-template-columns:1fr;max-width:730px;margin:auto}
+#ccList>button{justify-self:center}
+#ccReset{margin-left:auto}
+#campus button,#campus summary,#campus select{cursor:pointer}
+#campus :focus-visible,nav a:focus-visible{outline:3px solid #30887f;outline-offset:2px}
+footer{padding-top:6px;font-size:14px}
+@media(max-width:780px){#ccList{grid-template-columns:1fr}#campus header p{max-width:100%}#campus header:after{display:none}}
+@media(max-width:520px){#campus>.row{display:grid;grid-template-columns:1fr 1fr;gap:6px}#campus>.row>*{min-width:0;width:100%;margin:0;justify-content:center;padding:8px;font-size:13px}#campus article .row{gap:4px}#campus small{letter-spacing:1px}nav strong{font-size:18px}nav a{padding:12px;font-size:13px}}
+</style>
+<header><small style="color:var(--lime)">Interactive demo &nbsp; / &nbsp; 6 sample internships</small><h2 id="ccTitle"></h2><p>Explore fictional roles. Star a favorite, check off a task or open a draft.</p><div id="ccCount" aria-live="polite"></div><div class="rail"><div id="ccBar"></div></div></header>
+<div class="row"><select id="ccFilter" aria-label="Show"><option>All opportunities</option><option>Starred</option><option>In progress</option><option>Applied</option></select><select id="ccSort" aria-label="Sort"><option>Best fit</option><option>Deadline</option><option>Company A–Z</option><option>Newest</option></select><button class="hot" id="ccPick">Pick one ↝</button><button id="ccReset">Reset demo</button></div>
+<section id="ccList" aria-live="polite"></section>
+<script type="application/json" id="ccData">{"title": "Avery’s summer shortlist", "jobs": [{"company": "Relay Athletics", "role": "Brand Partnerships Intern", "rank": 1, "seen": "2027-01-04", "deadline": "2027-02-08", "fit": "Top pick", "info": "Portland, OR   ·   Hybrid   ·   $24/hr   ·   Apply by Feb 8", "reason": "You recruited local sponsors for the campus 5K. Lead with the pitch that brought in your first partner.", "draft": "Dear Relay team,\n\nLast spring I asked a local running shop to sponsor our campus 5K. They had a small budget, so I suggested a shoe trial at packet pickup. Runners got to test new gear and the shop met its audience.\n\nI’d love to bring that approach to your summer race series. I’ve included the pitch and a short event recap.\n\nBest,\nAvery", "tasks": ["Choose a sponsorship pitch", "Attach the event recap", "Review the cover letter"], "url": "sample-0", "brief": "Plan summer race partnerships, coordinate athlete events and report on sponsor engagement. Bring one example of an event you helped organize."}, {"company": "Fieldnote Health", "role": "Member Research Intern", "rank": 2, "seen": "2027-01-06", "deadline": "2027-02-03", "fit": "Stretch", "info": "Remote, US   ·   $26/hr   ·   Apply by Feb 3", "reason": "Your campus recreation survey is a useful sample. Add a chart showing why students stopped attending.", "draft": "Dear Fieldnote team,\n\nOur campus recreation survey taught me to look beyond attendance totals. I’d like to help your team understand why members return. I would start by comparing what first-time and returning members say about the same class. My sample includes the questionnaire and one finding that changed our schedule.\n\nBest,\nAvery", "tasks": ["Select survey results", "Chart participation", "Check eligibility"], "url": "sample-1", "brief": "Interview members about exercise habits and summarize findings for the product team. Bring a survey sample and a chart you can explain."}, {"company": "Juniper Fuel", "role": "Community Marketing Intern", "fit": "Strong fit", "info": "Austin, TX · On site · $21/hr · Apply by Jan 28", "deadline": "2027-01-28", "seen": "2027-01-07", "rank": 3, "reason": "Your weekly running club is a ready-made example of how you keep people coming back.", "brief": "Organize product tastings at local running events and collect feedback from participants. Weekend availability is required.", "tasks": ["Check weekend availability", "Select two event photos", "Edit the opening paragraph"], "draft": "Dear Juniper Fuel team,\n\nI learned to plan a running club around the finish line. Giving new members a reason to stay for breakfast helped them find partners for the next run. I’d love to bring that experience to your weekend tastings.\n\nBest,\nAvery", "url": "sample-2"}, {"company": "Paceform", "role": "Product Operations Intern", "fit": "Explore", "info": "Remote, US · $25/hr · Apply by Feb 14", "deadline": "2027-02-14", "seen": "2027-01-08", "rank": 4, "reason": "Your volunteer roster shows how you manage details. Add an example of resolving a scheduling conflict.", "brief": "Track prototype shipments and organize feedback from wearable testers. Familiarity with spreadsheets is helpful.", "tasks": ["Remove names from the roster", "Explain a scheduling conflict", "Proofread résumé"], "draft": "Dear Paceform team,\n\nWhen two volunteers canceled before our campus race, the availability sheet I built helped us cover both stations. I’d use the same planning habits to keep your product tests on schedule.\n\nBest,\nAvery", "url": "sample-3"}, {"company": "Moss Studio", "role": "Social Media Intern", "fit": "Creative fit", "info": "Seattle, WA · Hybrid · $23/hr · Apply by Feb 6", "deadline": "2027-02-06", "seen": "2027-01-09", "rank": 5, "reason": "Turn your race recap into a short video sample. Explain why you chose the opening shot.", "brief": "Create short fitness videos and review audience retention with the editorial team. Submit one example under 60 seconds.", "tasks": ["Cut a 30-second recap", "Add captions", "Test the portfolio link"], "draft": "Dear Moss Studio team,\n\nI opened our race recap with the last runner crossing the finish line. It showed first-time runners what our community celebrates. I’d like to tell more stories like that with your editorial team.\n\nBest,\nAvery", "url": "sample-4"}, {"company": "Harbor Movement", "role": "Wellness Programs Intern", "fit": "Explore", "info": "Boston, MA · On site · $22/hr · Apply by Jan 31", "deadline": "2027-01-31", "seen": "2027-01-10", "rank": 6, "reason": "Your campus survey could help you design a beginner-friendly event. Check relocation costs first.", "brief": "Support group classes and develop an introductory wellness workshop. The program runs in Boston for ten weeks.", "tasks": ["Estimate housing costs", "Outline a workshop", "Confirm program dates"], "draft": "Dear Harbor Movement team,\n\nWhen students told us they felt lost at their first class, I started drafting a short orientation. I’d like to test that idea with your instructors and ask participants what helped them feel comfortable.\n\nBest,\nAvery", "url": "sample-5"}]}</script>
+<script>
+(()=>{
+const root=document.getElementById('campus'),get=id=>root.querySelector('#cc'+id),data=JSON.parse(get('Data').textContent),list=get('List'),filter=get('Filter'),sort=get('Sort')
+get('Title').textContent=data.title
+const initial=()=>({'sample-0':{star:true,0:true,1:true},'sample-1':{0:true}});let state=initial()
+try{state=JSON.parse(localStorage.getItem('campus-career-demo-v1')||'null')||initial()}catch{}
+function save(){
+try{localStorage.setItem('campus-career-demo-v1',JSON.stringify(state))}catch{}
+progress()
+}
+function progress(){
+let n=0,total=0
+for(let j of data.jobs)j.tasks.forEach((t,i)=>{total++;if(state[j.url]?.[i])n++})
+get('Count').textContent=n+' / '+total+' steps complete'+(n===total&&n?'  ·  All clear ✦':'')
+get('Bar').style.width=(total?100*n/total:0)+'%'
+}
+function draw(pick=false){
+list.replaceChildren()
+let rows=data.jobs.filter(j=>{let s=state[j.url]??={};return [true,s.star,!s.applied&&j.tasks.some((_,i)=>s[i]),s.applied][filter.selectedIndex]})
+rows.sort((a,b)=>[a.rank-b.rank,(a.deadline||'z').localeCompare(b.deadline||'z'),a.company.localeCompare(b.company),b.seen.localeCompare(a.seen)][sort.selectedIndex])
+list.classList.toggle('solo',pick||rows.length===1);if(pick&&rows.length)rows=[rows[Math.floor(Math.random()*rows.length)]]
+if(!rows.length)list.textContent='No matches here yet. Try another filter or reset the demo.'
+for(let j of rows){
+let s=state[j.url],add=(parent,tag,value='')=>{let x=document.createElement(tag);x.textContent=value;parent.append(x);return x},box=add(list,'article'),row=add(box,'div')
+row.className='row'
+add(row,'small',j.company+'  /  '+j.fit)
+let star=add(row,'button')
+function paint(){star.textContent=s.star?'★ Starred':'☆ Save';star.className=s.star?'hot':''}
+paint();star.onclick=()=>{s.star=!s.star;paint();save();if(filter.selectedIndex===1)draw()}
+add(box,'h3',j.role);add(box,'div',j.info);add(box,'p',j.reason)
+let d=add(box,'details');add(d,'summary','Next steps  ·  '+j.tasks.length);d.open=pick||!!s.open;d.ontoggle=()=>{if(d.isConnected&&!pick&&!!s.open!==d.open){s.open=d.open;save()}}
+function check(k,t){let l=add(d,'label'),c=add(l,'input');c.type='checkbox';c.checked=!!s[k];add(l,'span',t);c.onchange=()=>{s[k]=c.checked;save();if(filter.selectedIndex>1)draw()}}
+j.tasks.forEach((t,i)=>check(i,t));check('applied','Mark as applied in this demo')
+let letter=add(box,'details');add(letter,'summary','Read draft');add(letter,'pre',j.draft)
+let brief=add(box,'details');add(brief,'summary','Sample role description');add(brief,'p',j.brief)
+}
+if(pick){let back=document.createElement('button');back.textContent='Show all matches';back.onclick=()=>draw();list.append(back)}
+progress()
+}
+get('Reset').onclick=()=>{state=initial();filter.selectedIndex=sort.selectedIndex=0;save();draw()}
+filter.onchange=sort.onchange=()=>draw();get('Pick').onclick=()=>draw(true)
+draw()
+})()
+</script>
+</div></main><footer><span>Demo only · Changes stay in this browser. Nothing is submitted.</span><a href="https://github.com/kongerrr5260/campus-career#install-with-codex">Set up your own board ↗</a></footer></body></html>
